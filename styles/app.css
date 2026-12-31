@@ -1,0 +1,535 @@
+/* SpecGuard AI — Engineering Dossier Layout */
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Bar (Deep Navy Architectural Header) */
+.dossier-header {
+  background-color: var(--bg-navy);
+  color: var(--ink-on-navy);
+  padding-block: 14px;
+  padding-inline: 24px;
+  border-block-end: 3px solid var(--accent-copper);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-stamp {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(194, 65, 12, 0.22);
+  color: #fdba74;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spec-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  letter-spacing: 0.05em;
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 8px;
+  padding-inline: 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-copper {
+  background-color: var(--accent-copper);
+  color: #ffffff;
+}
+
+.btn-copper:hover {
+  background-color: var(--accent-copper-hover);
+}
+
+.btn-navy-outline {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f8fafc;
+}
+
+.btn-navy-outline:hover {
+  background-color: var(--bg-navy-light);
+}
+
+.btn-paper {
+  background-color: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.btn-paper:hover {
+  background-color: var(--bg-subtle);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Main Container */
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Input Two-Column Blueprint Cards */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.blueprint-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--bg-subtle);
+  border-block-end: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.card-head-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-copper);
+  background-color: var(--accent-copper-soft);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.card-body {
+  padding: 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spec-textarea {
+  width: 100%;
+  min-height: 210px;
+  resize: vertical;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background-color: #fcfbf9;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.spec-textarea.ltr-input {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Action Strip */
+.action-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  flex-wrap: wrap;
+}
+
+.action-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.llm-hook-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.api-input {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 210px;
+  background-color: #fcfbf9;
+}
+
+/* Error Banner */
+.error-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--status-missing);
+  background-color: var(--status-missing-bg);
+  color: var(--status-missing);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+/* KPI Readiness Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-block-start: 3px solid var(--bg-navy);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card.highlight {
+  border-block-start-color: var(--accent-copper);
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* Report Tabs */
+.dossier-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-block-end: 2px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-btn:hover {
+  color: var(--ink-primary);
+}
+
+.tab-btn.active {
+  color: var(--accent-copper);
+  border-bottom-color: var(--accent-copper);
+}
+
+.tab-count {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+/* Matrix Table */
+.table-wrap {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 12px 14px;
+  text-align: start;
+  border-block-end: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+.matrix-table th {
+  background-color: var(--bg-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.matrix-table tr:last-child td {
+  border-block-end: 0;
+}
+
+/* Status Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-covered { background: var(--status-covered-bg); color: var(--status-covered); }
+.pill-partial { background: var(--status-partial-bg); color: var(--status-partial); }
+.pill-missing { background: var(--status-missing-bg); color: var(--status-missing); }
+
+.evidence-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.evidence-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+}
+
+/* Cards List (Gaps & Jury Questions) */
+.dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dossier-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-inline-start: 4px solid var(--bg-navy);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-item.risk-high { border-inline-start-color: var(--status-missing); }
+.dossier-item.risk-medium { border-inline-start-color: var(--status-partial); }
+.dossier-item.jury-card { border-inline-start-color: var(--accent-copper); }
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.item-text {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.strategy-box {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.strategy-label {
+  font-weight: 700;
+  color: var(--accent-copper);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+/* Footer */
+.dossier-footer {
+  padding: 12px 24px;
+  background-color: var(--bg-card);
+  border-block-start: 1px solid var(--border-hairline);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-inner a {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-inner a:hover {
+  color: var(--accent-copper);
+}
+
+@media (max-width: 900px) {
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-container {
+    padding: 14px;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  .header-controls,
+  .input-grid,
+  .action-strip,
+  .dossier-tabs,
+  .dossier-footer {
+    display: none !important;
+  }
+  .blueprint-card,
+  .kpi-card,
+  .dossier-item,
+  .table-wrap {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

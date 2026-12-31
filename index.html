@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SpecGuard AI — Universal Graduation Project Defense Readiness Auditor for Engineering, Technology & Education, Computers & AI, and Higher Institutes." />
+  <title>SpecGuard AI — Universal Graduation Project Defense Auditor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="dossier-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-stamp" aria-hidden="true">SG</div>
+          <div>
+            <h1 class="brand-title">
+              <span data-i18n="brandTitle">SpecGuard AI</span>
+              <span class="spec-code">REV 2.0</span>
+            </h1>
+            <p class="brand-sub" data-i18n="brandSub">Universal Graduation Project Readiness Auditor</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button id="loadSampleBtn" type="button" class="btn btn-navy-outline" data-i18n="loadSample">Load Track Sample</button>
+          <button id="exportJsonBtn" type="button" class="btn btn-navy-outline" disabled data-i18n="exportJson">Export JSON</button>
+          <button id="printBtn" type="button" class="btn btn-navy-outline" disabled data-i18n="printDossier">Print Dossier (PDF)</button>
+          <button id="langToggleBtn" type="button" class="btn btn-copper" data-i18n="langSwitch">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Faculty / Track Selector Strip -->
+      <section class="action-strip" aria-label="Faculty Track Selection">
+        <div class="action-left">
+          <label for="trackSelect" style="font-weight:700;font-size:13.5px;" data-i18n="trackLabel">Faculty / Project Track:</label>
+          <select id="trackSelect" class="api-input" style="width:auto;min-width:280px;font-family:var(--font-sans);font-weight:600;">
+            <option value="tech_ed" data-i18n="track_tech_ed">Technology &amp; Education / Technical Institutes</option>
+            <option value="engineering" data-i18n="track_engineering">Faculty of Engineering</option>
+            <option value="cs_ai" data-i18n="track_cs_ai">Computers, Software &amp; AI</option>
+            <option value="general_research" data-i18n="track_general_research">Business, Applied Sciences &amp; Higher Institutes</option>
+          </select>
+        </div>
+        <div class="llm-hook-row">
+          <label for="optionalApiKey" data-i18n="optionalApiLabel">Optional Local LLM Key:</label>
+          <input id="optionalApiKey" type="password" class="api-input" autocomplete="off" data-i18n-placeholder="optionalApiPlaceholder" placeholder="Deterministic mode active" />
+        </div>
+      </section>
+
+      <!-- Two-Card Specification & Execution Input -->
+      <section class="input-grid" aria-label="Project Inputs">
+        <article class="blueprint-card">
+          <div class="card-head">
+            <h2 class="card-head-title">
+              <span class="step-tag">01</span>
+              <span data-i18n="step1Title">Approved Proposal / Project Requirements</span>
+            </h2>
+            <label for="prdFileInput" class="btn btn-paper" style="padding:5px 10px;font-size:12px;">
+              <span data-i18n="uploadPrd">Upload .md / .txt</span>
+            </label>
+            <input id="prdFileInput" type="file" class="sr-only" accept=".md,.txt" />
+          </div>
+          <div class="card-body">
+            <label for="prdInput" class="sr-only">Project Requirements</label>
+            <textarea id="prdInput" class="spec-textarea" data-i18n-placeholder="prdPlaceholder" placeholder="Paste graduation project requirements..."></textarea>
+          </div>
+        </article>
+
+        <article class="blueprint-card">
+          <div class="card-head">
+            <h2 class="card-head-title">
+              <span class="step-tag">02</span>
+              <span data-i18n="step2Title">Actual Execution Summary</span>
+            </h2>
+            <label for="treeFileInput" class="btn btn-paper" style="padding:5px 10px;font-size:12px;">
+              <span data-i18n="uploadTree">Upload Summary / Files</span>
+            </label>
+            <input id="treeFileInput" type="file" class="sr-only" accept=".txt,.md,.json,.js,.py" />
+          </div>
+          <div class="card-body">
+            <label for="projectInput" class="sr-only">Actual Execution Summary</label>
+            <textarea id="projectInput" class="spec-textarea" data-i18n-placeholder="treePlaceholder" placeholder="Paste implemented components, drawings, files, or chapters..."></textarea>
+          </div>
+        </article>
+      </section>
+
+      <!-- Primary Audit Action Strip -->
+      <section class="action-strip">
+        <div class="action-left">
+          <button id="runAuditBtn" type="button" class="btn btn-copper" data-i18n="runCheck">Run Defense Readiness Audit</button>
+          <button id="clearBtn" type="button" class="btn btn-paper" data-i18n="clearAll">Clear Inputs</button>
+        </div>
+      </section>
+
+      <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+      <!-- KPI Strip -->
+      <section id="kpiContainer" class="kpi-grid" aria-label="Readiness Summary"></section>
+
+      <!-- Tabbed Dossier Report -->
+      <section id="dossierSection" hidden>
+        <nav class="dossier-tabs" role="tablist" aria-label="Audit Sections">
+          <button id="tabBtnMatrix" type="button" class="tab-btn active" role="tab" aria-selected="true">
+            <span data-i18n="tabMatrix">Requirement Coverage Matrix</span>
+            <span id="countMatrix" class="tab-count">0</span>
+          </button>
+          <button id="tabBtnGaps" type="button" class="tab-btn" role="tab" aria-selected="false">
+            <span data-i18n="tabGaps">Technical, Safety &amp; Quality Gaps</span>
+            <span id="countGaps" class="tab-count">0</span>
+          </button>
+          <button id="tabBtnJury" type="button" class="tab-btn" role="tab" aria-selected="false">
+            <span data-i18n="tabJury">Expected Jury Questions</span>
+            <span id="countJury" class="tab-count">0</span>
+          </button>
+        </nav>
+
+        <div id="tabContent" style="margin-top:16px;"></div>
+      </section>
+    </main>
+
+    <footer class="dossier-footer">
+      <div class="footer-inner">
+        <span data-i18n="footerAuthor">Engineered by Eng. Mohamed Samir El-Bayaa — Digital Academy</span>
+        <a href="https://github.com/MohamedElbiaa/specguard-ai" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">GitHub Repository</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

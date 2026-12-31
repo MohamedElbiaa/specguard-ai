@@ -1,0 +1,18 @@
+smart-hospital-graduation/
+├── backend/
+│   ├── app.py
+│   ├── routes/
+│   │   ├── auth_routes.py        # JWT login & signup endpoints
+│   │   ├── booking_routes.py     # Appointment booking & schedule API
+│   │   └── triage_routes.py      # AI patient symptom triage endpoint
+│   ├── models/
+│   │   ├── database_schema.sql   # PostgreSQL patients, doctors, bookings tables
+│   │   └── triage_classifier.py  # Scikit-learn RandomForest urgency model
+│   └── middleware/
+│       └── rbac_roles.py         # Role permissions for doctor/patient/admin
+├── frontend/
+│   ├── src/
+│   │   ├── pages/DashboardAnalytics.jsx
+│   │   ├── pages/BookingCalendar.jsx
+│   │   └── i18n/arabic_rtl.js
+└── package.json

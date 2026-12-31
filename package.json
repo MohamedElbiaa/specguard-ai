@@ -1,0 +1,8 @@
+{
+  "name": "specguard-ai",
+  "version": "1.0.0",
+  "description": "Graduation project specification auditor, requirement coverage matrix builder, and defense jury question generator.",
+  "type": "module",
+  "author": "Eng. Mohamed Samir El-Bayaa <mohamedelbiaa.ai@gmail.com>",
+  "license": "MIT"
+}
